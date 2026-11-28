@@ -4,18 +4,29 @@ tags:
   - versioning
   - semver
   - analysis
-content_hash: sha256:e08d843405a79c373987ae0f60090289cfc891787fa7e2cc749076e3033a0819
+content_hash: sha256:9ed0fb2c754b65b6835cafc4360eef9885061c5f73f582b154f8c158a5e39265
 ---
 Analyze the repository and suggest the next semantic version.
 
 Steps:
-1. Read the current version from VERSION file
-2. Get changes since last tag using `git log --oneline $(git describe --tags --abbrev=0 2>/dev/null || echo "")..HEAD`
-3. Analyze the commit messages and code changes
+1. Get the current state from versionator's JSON output, not from
+   `git describe`:
+   `versionator output version --format json`
+   Read the current version (VERSION, the version being worked toward),
+   the latest release tag (what is released), the commits since that
+   tag, and whether HEAD is on-tag and dirty. Release tags are
+   `<scope><prefix><strict semver>` and are found by versionator, which
+   counts first-parent; `git describe --tags` does not find them
+   reliably.
+2. If VERSION is <= the latest tag while HEAD is past it, versionator
+   reports the tag's next patch as the effective version, with a
+   warning. Report that warning; suggest from the tag, not VERSION.
+3. Analyze the commit messages and code changes since the latest tag.
 
 Display format:
 ```
 Current version: X.Y.Z
+Latest release tag: vX.Y.Z
 Commits since last release: N
 
 Changes:
@@ -36,7 +47,7 @@ Pre-1.0 rules:
 
 Be conservative: when uncertain, suggest the lower bump level.
 
-This prompt only suggests — it does not execute. When the user
-asks to actually cut the release, hand off to the `release`
-prompt, which mandates `versionator release push` (NOT bare
-`versionator release`, and NOT raw `git push` of the tag).
+This prompt only suggests; it does not execute. When the user asks to
+actually cut the release, hand off to the `release` prompt, which
+mandates `versionator release push` (NOT bare `versionator release`,
+and NOT a raw `git push` of the tag).

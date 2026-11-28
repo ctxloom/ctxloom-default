@@ -1,18 +1,19 @@
 ---
-distilled_by: claude-haiku-4-5-20251001
+source_sha256: 43c072666b0f6e59e728fa5ed934664575974bc8a08647a6af37f988a99b0ee1
 ---
 # suggest-version
 
 Analyze repo and suggest next semantic version.
 
 Steps:
-1. Read current version from VERSION file
-2. Get changes: `git log --oneline $(git describe --tags --abbrev=0 2>/dev/null || echo "")..HEAD`
-3. Analyze commit messages and code changes
+1. State from `versionator output version --format json` (not `git describe`): current version (VERSION), latest release tag, commits since, on-tag/dirty
+2. If VERSION <= latest tag while HEAD is past it, versionator reports the tag's next patch with a warning; relay the warning, suggest from the tag
+3. Analyze commit messages and code changes since the latest tag
 
 Output:
 ```
 Current version: X.Y.Z
+Latest release tag: vX.Y.Z
 Commits since last release: N
 
 Changes:
@@ -31,4 +32,4 @@ Pre-1.0: Breaking changes → MINOR (0.X.0), features → PATCH (0.0.X)
 
 **BE CONSERVATIVE** — uncertain cases use lower bump.
 
-**HAND OFF to `release` prompt** for actual release execution (mandates `versionator release push`, never bare `versionator release` or raw `git push`).
+**HAND OFF to `release` prompt** for execution (mandates `versionator release push`, never bare `versionator release` or raw `git push`).

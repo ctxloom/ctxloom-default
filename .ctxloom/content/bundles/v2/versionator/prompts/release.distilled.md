@@ -1,35 +1,31 @@
 ---
-distilled_by: claude-haiku-4-5-20251001
+source_sha256: e9dfefdaf5f711d1150c3d04db2a922490c3d7e36f6164d48781e400dc2fc2b4
 ---
 # release
 
-Release workflow for versionator. User MUST specify version.
+Release workflow for versionator 2. User MUST specify a version or bump level. Never auto-select; STOP and ask if absent. Release only on explicit user instruction (ltk blocks agent-initiated releases).
 
 User input: $ARGUMENTS
 - Fixed: X.Y.Z
 - Bump: "patch" | "minor" | "major"
 
-STOP and ask if no version specified. Never guess.
+State: latest release tag = released; VERSION = being worked toward. `release` refuses VERSION <= latest tag. Read state with `versionator output version --format json` (never `git describe`, never scrape text).
 
 Steps:
-1. Parse user input for version or bump instruction
-2. `git add -A`
-3. Analyze changes; create conventional commit message
-4. Bump instruction:
-   - Commit with prefix (fix:/feat:/feat!:)
-   - `./versionator bump` to increment and amend
-5. Fixed version:
-   - Write to VERSION file
-   - Commit with version in message
-6. `./versionator release push` — creates tag/branch and pushes atomically.
+1. Parse version or bump level
+2. `versionator bump patch|minor|major` or `versionator set X.Y.Z` — writes VERSION + configured file updates only; never commits/amends
+3. Stage only what ships, by path: files bump/set wrote + the change being released. Never `git add -A`/`git add .`
+4. Commit with conventional message (fix:/feat:/feat!:), normal hooks. Never `--amend`, never `--no-verify`
+5. `versionator release push` — creates tag and pushes atomically
 
 CRITICAL — ALWAYS `versionator release push`. Never:
-- `versionator release` alone (creates local only; doesn't publish)
-- Raw `git push origin <tag>` or `git push origin <branch>`
-- Split create/push (causes drift, orphaned tags, conflicts)
+- `versionator release` alone (local tag only; drift, orphan tags)
+- Raw `git push origin <tag>` or `<branch>`
 
-`release push` = source of truth for public version. Downstream automation (GitHub Releases, CI/CD, deploys) requires tag+branch on origin together.
+`release push` = the single point a version becomes public; tag-triggered automation depends on it.
 
-If tag/branch created locally, run `versionator release push --force` to reconcile + `git push origin main`.
+Local and remote tags disagree → STOP and ask the user. No force, no tag deletion, no retag.
 
-RULE: Never auto-select version. User specifies explicitly.
+Non-zero exit → read the coded diagnostic in `--format json`, report it, don't work around it.
+
+RULE: Never auto-select version.

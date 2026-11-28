@@ -1,35 +1,33 @@
 schema_version: 3
-version: 1.0.0
+version: 2.0.0
 tags:
     - default
     - versioning
     - semver
     - release
 author: ctxloom
-description: Semantic versioning and release cycle management
+description: Semantic versioning and release cycle management with versionator 2
 notes: |
-    Release workflow and versioning prompts for use with versionator tool.
+    Release workflow and versioning prompts for use with versionator 2
+    (the Rust CLI). This bundle targets versionator 2 and describes its
+    spec ahead of the CLI itself. Users of versionator 0.x (the Go CLI)
+    should pin bundle 1.x.
 installation: |
     ## Versionator Installation
 
-    Download the latest release for your platform:
-    ```bash
-    # Linux (amd64)
-    curl -LO https://github.com/babbitt/versionator/releases/latest/download/versionator-linux-amd64
-    chmod +x versionator-linux-amd64
-    sudo mv versionator-linux-amd64 /usr/local/bin/versionator
+    versionator 2 is distributed as release binaries for each supported
+    platform: https://github.com/benjaminabbitt/versionator/releases
 
-    # macOS (arm64)
-    curl -LO https://github.com/babbitt/versionator/releases/latest/download/versionator-darwin-arm64
-    chmod +x versionator-darwin-arm64
-    sudo mv versionator-darwin-arm64 /usr/local/bin/versionator
-
-    # Or via Go
-    go install github.com/babbitt/versionator@latest
-    ```
+    Download the binary for your platform from the latest release, make
+    it executable, and put it on your PATH.
 
     Initialize in your project:
     ```bash
     versionator init
     ```
+
+    Agents should read `versionator output version --format json`
+    output rather than
+    scrape the text form. Hooks are not installed by versionator; add a
+    lefthook snippet from its documentation if you want one.
 name: versionator
