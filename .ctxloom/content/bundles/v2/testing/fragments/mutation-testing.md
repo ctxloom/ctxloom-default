@@ -3,7 +3,7 @@ tags:
   - testing
   - mutation
   - quality
-content_hash: sha256:1e78ecee84c8184dba995339adf41a4ba34d524ff5068e497605574550d1d8a5
+content_hash: sha256:56641fd598c790c9aea6b09c02ce9d073d4b0c8c954f3440451581b1c99c66e0
 ---
 # Mutation Testing
 
@@ -11,13 +11,17 @@ Validate test quality by verifying tests catch code mutations. High coverage + l
 
 ## Workflow
 
+Rust and Go: Cherenkov (`cherenkov`). It applies each mutant under the debugger (GDB for Rust, Delve for Go) and writes no source, so it needs no worktree or copy of the tree.
+
 ```bash
-git worktree add --detach ../.mutants-worktree HEAD
-cargo mutants -d ../.mutants-worktree --in-place --timeout 120 -f <file> -- --lib
-git worktree remove ../.mutants-worktree --force
+cherenkov plan .                                  # the mutants it would run
+cherenkov run . -f 'src/parser.rs' --test-workspace false
 ```
 
-**Why worktree?** Shares .git (~300MB), copies only source (~10MB). `--in-place` safe since worktree is disposable.
+- `-f <glob>` (repeatable) keeps the mutants of the files you changed; judge only what you changed.
+- `--test-workspace false` judges each mutant by its own crate's tests (the default; a dependent's tests should not be what kills it).
+- It reads `.cargo/mutants.toml` as cargo-mutants did, and `--verdicts .cherenkov/verdicts.jsonl` writes a diffable, committable verdict file.
+- Prefer the project's own recipe (`just mutants ...` or its gate) when it has one.
 
 ## Target Kill Rates
 

@@ -1,16 +1,18 @@
 ---
-source_sha256: 7f3a59008ff673447c2646583a350a19eaeeae68fdbadf9e5489566e2e74a74b
+source_sha256: 25dd4b9e9a3d198e8d259838027a7a0b9412b03fa5689df4b606228c07142798
 ---
 # Mutation Testing
 Validate test quality: verify tests catch code mutations. High coverage + low mutation kill rate = false confidence.
 
 ## Workflow
+Rust and Go: Cherenkov, which applies mutants under the debugger (GDB, Delve) and writes no source: no worktree needed.
 ```bash
-git worktree add --detach ../.mutants-worktree HEAD
-cargo mutants -d ../.mutants-worktree --in-place --timeout 120 -f <file> -- --lib
-git worktree remove ../.mutants-worktree --force
+cherenkov plan .
+cherenkov run . -f 'src/parser.rs' --test-workspace false
 ```
-- Why worktree: shares .git (~300MB), copies only source (~10MB). `--in-place` is safe because the worktree is disposable.
+- `-f <glob>`: only the files you changed. `--test-workspace false`: each mutant judged by its own crate's tests.
+- Reads `.cargo/mutants.toml`; `--verdicts .cherenkov/verdicts.jsonl` writes a committable verdict file.
+- Prefer the project's own recipe (`just mutants ...`) when it has one.
 
 ## Target Kill Rates
 - Pure utilities, validators: 90%+

@@ -7,7 +7,7 @@ tags:
   - testing
   - mutation-testing
   - validation
-content_hash: sha256:b7d3dba5beb3c0e90d17b38f9fb424577a829a0a2e7a6dfffb373f26ac020d75
+content_hash: sha256:def8faf3f5002f356ea8d52c62598c85f288745769f4e1f9f19747f17ef8170e
 ---
 # Mutation Testing as a Test Validator
 
@@ -28,11 +28,10 @@ After the TDD round-trip:
 
 ## Tools
 
-- Rust: `cargo-mutants`
+- Rust and Go: `cherenkov` (debugger-driven; no worktree)
 - Java: `pitest`
 - Python: `mutmut`, `cosmic-ray`
 - JS/TS: `stryker`
-- Go: `gomutation`, `go-mutesting`
 
 ## Target Kill Rates
 

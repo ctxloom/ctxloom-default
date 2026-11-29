@@ -1,5 +1,5 @@
 ---
-source_sha256: f4a4aa571762f726c51499407683f14a73a460e718b32020dc17f56e722854e4
+source_sha256: 46849cb515531169df01440a7af5ab334bc31a38af68df7041033bcbe52dac3d
 ---
 # Mutation Testing as Test Validator
 
@@ -23,11 +23,10 @@ After TDD round-trip:
 
 ## Tools
 
-- Rust: `cargo-mutants`
+- Rust and Go: `cherenkov` (debugger-driven; no worktree)
 - Java: `pitest`
 - Python: `mutmut`, `cosmic-ray`
 - JS/TS: `stryker`
-- Go: `gomutation`, `go-mutesting`
 
 ## Target Kill Rates
 
