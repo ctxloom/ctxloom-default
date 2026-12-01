@@ -9,7 +9,7 @@ list until that condition is met.
 
 ## How to run it
 
-1. **List the Deferred tasks.** Run `taskloom list --status Deferred --json`
+1. **List the Deferred tasks.** Run `taskloom tasks list --status Deferred --format json`
    (Deferred tasks are hidden from the default view, so you must name the
    status). Each task carries a `trigger` field — the
    free-text condition that should revive it. If there are none, say so and stop.
@@ -43,7 +43,7 @@ list until that condition is met.
    run.
 
 4. **Confirm before moving anything.** Ask the user which of the **fired**
-   tasks to revive. Only for the ones they confirm, run `taskloom status
+   tasks to revive. Only for the ones they confirm, run `taskloom tasks set
    <harp> --clear-trigger`, which returns the task to the status it was
    deferred from (the trigger is cleared). Leave every other task Deferred. Never move a task
    back automatically; the transition is always the user's call.
@@ -57,5 +57,5 @@ list until that condition is met.
   with nothing changed makes no further model calls. Pass `refresh: true` to
   `evaluate_triggers` to force a fresh look regardless.
 - This is the read/decide half of the Deferred workflow. The defer half is
-  `taskloom status <harp> --trigger "<condition>"`, or `taskloom add --trigger
+  `taskloom tasks set <harp> --trigger "<condition>"`, or `taskloom tasks add --trigger
   "<condition>" <text>`.
